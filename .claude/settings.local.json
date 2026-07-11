@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(//c/Users/kobiy/AppData/Roaming/Claude/local-agent-mode-sessions/skills-plugin/944557bd-4646-4e80-97f3-6031ea8795d7/4bc42bbb-38d4-4a7d-9e93-c508b7b1133d/skills/docx/**)",
+      "Read(//c//**)",
+      "mcp__bf733d63-ee29-4afa-a1c0-97ca774be820__microsoft_docs_search",
+      "PowerShell(& \"C:\\\\Program Files \\(x86\\)\\\\Microsoft SDKs\\\\Windows\\\\v10.0A\\\\bin\\\\NETFX 4.6.2 Tools\\\\sn.exe\" -k \"C:\\\\Users\\\\kobiy\\\\source\\\\repos\\\\Web2Lead\\\\LeadContactMatchingPlugin\\\\LeadContactMatchingPlugin.snk\")",
+      "Bash(ls \"/c/Program Files \\(x86\\)/microsoft/ILMerge/\" 2>&1)",
+      "Bash(\"/c/Program Files \\(x86\\)/microsoft/ILMerge/ILMerge.exe\" /targetplatform:v4,\"c:\\\\windows\\\\Microsoft.NET\\\\Framework\\\\v4.0.30319\" /keyfile:\"C:\\\\Users\\\\kobiy\\\\source\\\\repos\\\\Web2Lead\\\\LeadContactMatchingPlugin\\\\LeadContactMatchingPlugin.snk\" /target:library /copyattrs /out:\"C:\\\\Users\\\\kobiy\\\\source\\\\repos\\\\Web2Lead\\\\LeadContactMatchingPlugin\\\\bin\\\\Debug\\\\net462\\\\LeadContactMatchingPlugin.dll\" \"C:\\\\Users\\\\kobiy\\\\source\\\\repos\\\\Web2Lead\\\\LeadContactMatchingPlugin\\\\bin\\\\Debug\\\\net462\\\\LeadContactMatchingPlugin.dll\")",
+      "PowerShell(dotnet build \"C:\\\\Users\\\\kobiy\\\\source\\\\repos\\\\Web2Lead\\\\LeadContactMatchingPlugin\\\\LeadContactMatchingPlugin.csproj\" 2>&1)"
+    ]
+  }
+}

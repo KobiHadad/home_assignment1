@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <!-- Dataverse plugins run in a .NET Framework 4.6.2 sandbox — this assembly must target net462,
+         not net8.0 like Web2Lead, or the Plugin Registration Tool will reject it. -->
+    <TargetFramework>net462</TargetFramework>
+    <RootNamespace>LeadContactMatchingPlugin</RootNamespace>
+    <AssemblyName>LeadContactMatchingPlugin</AssemblyName>
+    <LangVersion>latest</LangVersion>
+    <SignAssembly>True</SignAssembly>
+    <AssemblyOriginatorKeyFile>LeadContactMatchingPlugin.snk</AssemblyOriginatorKeyFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.CrmSdk.CoreAssemblies" Version="9.0.2.56" />
+  </ItemGroup>
+
+</Project>

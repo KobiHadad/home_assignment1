@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <!-- Dataverse plugins run in a .NET Framework 4.6.2 sandbox — this assembly must target net462,
+         not net8.0 like Web2Lead, or the Plugin Registration Tool will reject it. -->
+    <TargetFramework>net462</TargetFramework>
+    <RootNamespace>LeadContactMatchingPlugin</RootNamespace>
+    <AssemblyName>LeadContactMatchingPlugin</AssemblyName>
+    <LangVersion>latest</LangVersion>
+    <SignAssembly>True</SignAssembly>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.CrmSdk.CoreAssemblies" Version="9.0.2.56" />
+  </ItemGroup>
+
+  <Target Name="PostBuild" AfterTargets="PostBuildEvent">
+    <Exec Command="&lt;Target Name=&quot;PostBuild&quot; AfterTargets=&quot;PostBuildEvent&quot;&gt;&#xD;&#xA;  &lt;Exec Command=&quot;&amp;quot;C:\Program Files (x86)\microsoft\ILMerge\ILMerge.exe&amp;quot; /targetplatform:v4,&amp;quot;c:\windows\Microsoft.NET\Framework\v4.0.30319&amp;quot; /keyfile:&amp;quot;$(ProjectDir)$(ProjectName).snk&amp;quot; /target:library /copyattrs /out:&amp;quot;$(TargetDir)$(ProjectName).dll&amp;quot; &amp;quot;$(TargetDir)$(TargetName).dll&amp;quot;&quot; /&gt;&#xD;&#xA;&lt;/Target&gt;" />
+  </Target>
+
+</Project>

@@ -1,0 +1,6 @@
+@Web2Lead_HostAddress = http://localhost:5191
+
+GET {{Web2Lead_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
