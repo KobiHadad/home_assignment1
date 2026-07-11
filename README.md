@@ -8,10 +8,11 @@
 
 ## App Registration
 
-- נרשם App ב-Microsoft Entra ID, עם client secret.
-- נוצר Application User ב-Dataverse המקושר ל-App Registration הזה.
-- נוצר תפקיד אבטחה מותאם אישית (Custom Security Role) והוקצה ל-Application User, עם ההרשאות: Create + Append + Read על Lead, Update על Lead, ו-Create + Read על Contact (עבור ה-Plugin).
-- לא נדרשו הרשאות API מיוחדות ב-App Registration עצמו — האימות הוא OAuth2 Client Credentials מול Application User, לא מול משתמש אינטראקטיבי.
+- Registered an app in Microsoft Entra ID (App Registration) and created a client secret for it.
+
+- In the **Power Platform Admin Center**, went to the target environment and created a new **Application User**, linked to that App Registration.
+
+- Assigned it the **System Administrator** security role (used here for simplicity/speed of this assignment — in a production scenario, this should be replaced with a custom security role instead).
 
 ## Running locally
 
@@ -46,5 +47,4 @@ var localSecretsPath = Path.Combine(
 ```
 
 ## שיקול תכן לנימוק: היכן בחרת למקם את לוגיקת הולידציה (לקוח / שרת / שניהם) ומדוע?
-
-הולידציה ממוקמת **בצד השרת בלבד**. הקורא ל-API הוא מערכת חיצונית/אנונימית ולא דפדפן שבשליטתנו — ולכן ולידציה בצד שרת היא היחידה שניתן לסמוך עליה. אין בטופס/במשימה הזו ממשק לקוח משלנו שניתן להוסיף לו בדיקות משלימות; אם היה קיים, ולידציה בצד לקוח הייתה משרתת רק חוויית משתמש (משוב מיידי), ולעולם לא הייתה מחליפה את הבדיקה בצד השרת.
+הולידציה ממוקמת בצד השרת, מכיוון שהפנייה יכולה להגיע מכל מערכת חיצונית אחרת, ולכן אי אפשר לסמוך עליה — ולוודא אותה בממשק עצמו. ניתן היה להוסיף גם בדיקות בצד הלקוח כדי לתת משוב מיידי, אך הן לעולם לא יחליפו את הבדיקה בשרת..
